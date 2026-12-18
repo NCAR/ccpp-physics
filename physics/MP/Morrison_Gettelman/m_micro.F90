@@ -231,7 +231,8 @@ end subroutine m_micro_init
        real (kind=kind_phys),dimension(:,:),intent(inout) :: &
             CLLS_io
        real (kind=kind_phys),dimension(:,:),intent(in) :: ncpl_i, rnw_i, snw_i, qgl_i, ncpr_i, ncps_i, ncgl_i
-       real (kind=kind_phys),dimension(:,:), intent(out) :: ten_t, ten_qv, ten_ncpi, ten_ncpl, ten_rnw, ten_snw, ten_qgl, ten_ncpr, ten_ncps, ten_ncgl, ten_ql, ten_qi
+       real (kind=kind_phys),dimension(:,:), intent(out) :: ten_t, ten_qv, ten_ncpi, ten_ncpl, ten_rnw, ten_snw, &
+                                                            ten_qgl, ten_ncpr, ten_ncps, ten_ncgl, ten_ql, ten_qi
        real (kind=kind_phys),dimension(:,:,:), intent(out) :: ten_q
 !Moo   real (kind=kind_phys),dimension(im,lm),intent(inout):: CLLS_io
 

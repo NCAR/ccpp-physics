@@ -478,7 +478,8 @@
                  vegtyp       = vtype(ix)
                  if (vegtyp == 0) vegtyp = 7
 
-                 if ((vegtyp == isbarren_table) .or. (vegtyp == isice_table) .or. (vegtyp == isurban_table) .or. (vegtyp == iswater_table)) then
+                 if ((vegtyp == isbarren_table) .or. (vegtyp == isice_table) .or. &
+                     (vegtyp == isurban_table) .or. (vegtyp == iswater_table)) then
 
                    xlaixy(ix)   = zero
                    xsaixy(ix)   = zero
@@ -554,7 +555,8 @@
                    dzsno(-1)    = 0.20_kind_phys
                    dzsno(0)     = snd - 0.05_kind_phys - 0.20_kind_phys
                  else
-                   myerrmsg = 'Error in GFS_phys_time_vary.neptune.F90: Problem with the logic assigning snow layers in Noah MP initialization'
+                   myerrmsg = 'Error in GFS_phys_time_vary.neptune.F90: Problem with' // &
+                              ' the logic assigning snow layers in Noah MP initialization'
                    myerrflg = 1
                    call copy_error(myerrmsg, myerrflg, errmsg, errflg)
                  endif

@@ -320,7 +320,8 @@
 
          !--- if sncovr does not exist in the restart, need to create it
          if (all(sncovr < zero)) then
-           if (mpirank == mpiroot ) write(*,'(a)') 'GFS_phys_time_vary_init: compute sncovr from weasd and soil vegetation parameters'
+           if (mpirank == mpiroot ) write(*,'(a)') 'GFS_phys_time_vary_init: compute sncovr' // &
+               ' from weasd and soil vegetation parameters'
            !--- compute sncovr from existing variables
            !--- code taken directly from read_fix.f
            sncovr(:) = zero
@@ -477,7 +478,8 @@
                  vegtyp       = vtype(ix)
                  if (vegtyp == 0) vegtyp = 7
 
-                 if ((vegtyp == isbarren_table) .or. (vegtyp == isice_table) .or. (vegtyp == isurban_table) .or. (vegtyp == iswater_table)) then
+                 if ((vegtyp == isbarren_table) .or. (vegtyp == isice_table) .or. &
+                     (vegtyp == isurban_table) .or. (vegtyp == iswater_table)) then
 
                    xlaixy(ix)   = zero
                    xsaixy(ix)   = zero
@@ -553,7 +555,8 @@
                    dzsno(-1)    = 0.20_kind_phys
                    dzsno(0)     = snd - 0.05_kind_phys - 0.20_kind_phys
                  else
-                   myerrmsg = 'Error in GFS_phys_time_vary.fv3.F90: Problem with the logic assigning snow layers in Noah MP initialization'
+                   myerrmsg = 'Error in GFS_phys_time_vary.fv3.F90: Problem with the logic ' // &
+                               'assigning snow layers in Noah MP initialization'
                    myerrflg = 1
                    call copy_error(myerrmsg, myerrflg, errmsg, errflg)
                  endif

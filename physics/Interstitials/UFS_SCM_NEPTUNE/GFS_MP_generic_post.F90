@@ -355,7 +355,8 @@
         ice     = ice0
         snow    = snow0
       ! Do it right from the beginning for Thompson
-      else if (imp_physics == imp_physics_thompson .or. imp_physics == imp_physics_tempo .or. imp_physics == imp_physics_nssl ) then
+      else if (imp_physics == imp_physics_thompson .or. imp_physics == imp_physics_tempo &
+               .or. imp_physics == imp_physics_nssl ) then
         tprcp   = max (zero, rainc + frain * rain1) ! time-step convective and explicit precip
         graupel = frain*graupel0              ! time-step graupel
         ice     = frain*ice0                  ! time-step ice
@@ -371,11 +372,13 @@
         iceprv(:)     = ice(:)
         snowprv(:)    = snow(:)
         graupelprv(:) = graupel(:)
-        !for NoahMP, calculate precipitation rates from liquid water equivalent thickness for use in next time step
-        !Note (GJF): Precipitation LWE thicknesses are multiplied by the frain factor, and are thus on the dynamics time step, but the conversion as written
-        !            (with dtp in the denominator) assumes the rate is calculated on the physics time step. This only works as expected when dtf=dtp (i.e. when frain=1).
+        ! For NoahMP, calculate precipitation rates from liquid water equivalent thickness for use in next time step
+        ! Note (GJF): Precipitation LWE thicknesses are multiplied by the frain factor, and are thus on the dynamics
+        !             time step, but the conversion as written (with dtp in the denominator) assumes the rate is
+        !             calculated on the physics time step. This only works as expected when dtf=dtp (i.e. when frain=1).
         if (lsm == lsm_noahmp) then
-          tem = one / (dtp*con_p001) !GJF: This conversion was taken from GFS_physics_driver.F90, but should denominator also have the frain factor?
+          ! This conversion was taken from GFS_physics_driver.F90, but should denominator also have the frain factor?
+          tem = one / (dtp*con_p001)
           draincprv(:)   = tem * raincprv(:)
           drainncprv(:)  = tem * rainncprv(:)
           dsnowprv(:)    = tem * snowprv(:)

@@ -136,14 +136,6 @@ contains
          errmsg = ''
          errflg = 0
 
-         ! DH* temporary
-         if (mpirank==mpiroot) then
-            write(0,*) ' -----------------------------------------------------------------------------------------------------------------------------'
-            write(0,*) ' --- WARNING --- the CCPP New Tiedtke convection scheme is currently under development, use at your own risk --- WARNING ---'
-            write(0,*) ' -----------------------------------------------------------------------------------------------------------------------------'
-         end if
-         ! *DH temporary
-
          ! Consistency checks
          if (imfshalcnv/=imfshalcnv_ntiedtke) then
            write(errmsg,'(*(a))') 'Logic error: namelist choice of',       &

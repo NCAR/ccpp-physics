@@ -151,7 +151,8 @@ contains
       real(kind_phys),      intent(out  ), dimension(:) :: prcp0
       real(kind_phys),      intent(out  ), dimension(:) :: sr
       
-      real(kind_phys),      intent(out  ), dimension(:,:)    :: ten_t, ten_u, ten_v, ten_qv, ten_ql, ten_qr, ten_qi, ten_qs, ten_qg, ten_cldfrc
+      real(kind_phys),      intent(out  ), dimension(:,:)    :: ten_t, ten_u, ten_v, ten_qv, ten_ql, &
+                                                               ten_qr, ten_qi, ten_qs, ten_qg, ten_cldfrc
       real(kind_phys),      intent(out  ), dimension(:,:,:)  :: ten_q
 
       real(kind_phys),      intent(in) :: dtp ! physics time step
@@ -338,7 +339,8 @@ contains
       endif
 
       if(effr_in) then
-         allocate(new_qv(im,levs), new_ql(im,levs), new_qi(im,levs), new_qr(im,levs), new_qs(im,levs), new_qg(im,levs), new_qa(im,levs), new_t(im,levs))
+         allocate(new_qv(im,levs), new_ql(im,levs), new_qi(im,levs), new_qr(im,levs), &
+                  new_qs(im,levs), new_qg(im,levs), new_qa(im,levs), new_t(im,levs))
          do k=1,levs
            kk = levs-k+1
            do i=1,im

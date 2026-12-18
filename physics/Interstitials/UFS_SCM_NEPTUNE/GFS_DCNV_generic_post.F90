@@ -27,7 +27,8 @@
       implicit none
 
       integer, intent(in) :: im, levs, nsamftrac, tracers_total, tend_opt_dcnv
-      integer, intent(in) :: imp_physics, imp_physics_gfdl, imp_physics_thompson, imp_physics_nssl, imp_physics_wsm6, imp_physics_mg, imp_physics_fer_hires
+      integer, intent(in) :: imp_physics, imp_physics_gfdl, imp_physics_thompson, imp_physics_nssl, &
+                             imp_physics_wsm6, imp_physics_mg, imp_physics_fer_hires
       logical, intent(in) :: lssav, ldiag3d, qdiag3d, cscnv
       logical, intent(in) :: flag_for_dcnv_generic_tend
       logical, dimension(:), intent(in) :: otsptflag

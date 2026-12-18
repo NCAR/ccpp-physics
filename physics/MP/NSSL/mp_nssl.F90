@@ -94,12 +94,12 @@ module mp_nssl
 
         IF ( .not. is_initialized ) THEN ! only do this on first call
          if (mpirank==mpiroot) then
-            write(0,*) ' ----------------------------------------------------------------------------------------------------------------'
+            write(0,*) ' --------------------------------'
             write(0,*) ' --- CCPP NSSL MP scheme init ---'
-            write(0,*) ' ----------------------------------------------------------------------------------------------------------------'
-            write(6,*) ' ----------------------------------------------------------------------------------------------------------------'
+            write(0,*) ' --------------------------------'
+            write(6,*) ' --------------------------------'
             write(6,*) ' --- CCPP NSSL MP scheme init ---'
-            write(6,*) ' ----------------------------------------------------------------------------------------------------------------'
+            write(6,*) ' --------------------------------'
          end if
         
 ! update this when ccn_flag is active?
@@ -843,12 +843,14 @@ module mp_nssl
              IF ( nssl_ccn_on ) THEN
              write(*,*) 'qc, ccn, ccw, tt, qi+qs by height'
              DO k = 1,nlev
-               write(*,*) qc_mp(1,k)*1000., cccn(1,k)*rho(1,k)*1.e-6, ccw(1,k)*rho(1,k)*1.e-6, new_t(1,k), (qs_mp(1,k)+qi_mp(1,k))*1000. ! cccn(1,k)*1.e-6
+               write(*,*) qc_mp(1,k)*1000., cccn(1,k)*rho(1,k)*1.e-6, ccw(1,k)*rho(1,k)*1.e-6, &
+                   new_t(1,k), (qs_mp(1,k)+qi_mp(1,k))*1000. ! cccn(1,k)*1.e-6
              ENDDO
              ELSE
              write(*,*) 'qc, ccn, ccw, tt, qi+qs by height'
              DO k = 1,nlev
-               write(*,*) qc_mp(1,k)*1000., cccn(1,k)*rho(1,k)*1.e-6, 0.0, new_t(1,k), (qs_mp(1,k)+qi_mp(1,k))*1000. ! cccn(1,k)*1.e-6
+               write(*,*) qc_mp(1,k)*1000., cccn(1,k)*rho(1,k)*1.e-6, 0.0, new_t(1,k), &
+                   (qs_mp(1,k)+qi_mp(1,k))*1000. ! cccn(1,k)*1.e-6
              ENDDO
              ENDIF
            ENDIF

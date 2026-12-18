@@ -986,26 +986,28 @@ contains
       SFCWIND2=max(sqrt(u10m(i)**2+v10m(i)**2),3._kind_phys)
       SELECT CASE (hwp_method)
       CASE (1) ! Operational method - includes accumulated precip
-        hwp_local(i,1)=0.022_kind_phys*MAX(precip_factor-(totprcp(i)+totprcp_24hrs(i,1))*1.e+3_kind_phys,0._kind_phys)/precip_factor * &
-                     ((1._kind_phys-wetness(i))**0.51_kind_phys) *                                                                     & 
-                     (SFCWIND2*hpbl2d(i,1))**0.57 *                                                                                    &
-                     MIN(25.0_kind_phys,MAX(15._kind_phys,t2m(i)-dpt2m(i)))**0.74 *                                                    &
+        hwp_local(i,1)=0.022_kind_phys* &
+                     MAX(precip_factor-(totprcp(i)+totprcp_24hrs(i,1))*1.e+3_kind_phys,0._kind_phys)/precip_factor * &
+                     ((1._kind_phys-wetness(i))**0.51_kind_phys) * &
+                     (SFCWIND2*hpbl2d(i,1))**0.57 * &
+                     MIN(25.0_kind_phys,MAX(15._kind_phys,t2m(i)-dpt2m(i)))**0.74 * &
                      MIN(3._kind_phys, 1._kind_phys + dswsfc(i)/250._kind_phys)**0.18 !+ 28.67_kind_phys   ! Eric update   01/2024
       CASE (2) ! Pre-release of RRFSv1 method - using wind gust calculated via UPP Method
         wdgust  =max(windgustpot(i,1),3._kind_phys)
         snoweq  =max((25._kind_phys-snow_cpl(i))/25._kind_phys,0._kind_phys)
-        hwp_local(i,1)=0.177_kind_phys*wdgust**0.97_kind_phys*max(t2m(i)-dpt2m(i),15._kind_phys)**1.03_kind_phys *                     &
+        hwp_local(i,1)=0.177_kind_phys*wdgust**0.97_kind_phys*max(t2m(i)-dpt2m(i),15._kind_phys)**1.03_kind_phys * &
                       ((1._kind_phys-wetness(i))**0.4_kind_phys)*snoweq   ! Eric update   11/2023
       CASE (3) ! Modified operational method - vent coef calculated using average PBL wind speed
-        hwp_local(i,1)=0.022_kind_phys*MAX(precip_factor-(totprcp(i)+totprcp_24hrs(i,1))*1.e+3_kind_phys,0._kind_phys)/precip_factor * &
-                     ((1._kind_phys-wetness(i))**0.51_kind_phys) *                                                                     & 
-                     (uspdavg2d(i,1)*hpbl2d(i,1))**0.57 *                                                                              &
-                     MIN(25.0_kind_phys,MAX(15._kind_phys,t2m(i)-dpt2m(i)))**0.74 *                                                    &
+        hwp_local(i,1)=0.022_kind_phys* &
+                     MAX(precip_factor-(totprcp(i)+totprcp_24hrs(i,1))*1.e+3_kind_phys,0._kind_phys)/precip_factor * &
+                     ((1._kind_phys-wetness(i))**0.51_kind_phys) * & 
+                     (uspdavg2d(i,1)*hpbl2d(i,1))**0.57 * &
+                     MIN(25.0_kind_phys,MAX(15._kind_phys,t2m(i)-dpt2m(i)))**0.74 * &
                      MIN(3._kind_phys, 1._kind_phys + dswsfc(i)/250._kind_phys)**0.18 !+ 28.67_kind_phys   ! Eric update   01/2024
       CASE (4) ! Modified Pre-release of RRFSv1 methood - using wind gust calculated as scaled surface wind
         wdgust  =max(1.69*sqrt(u10m(i)**2+v10m(i)**2), 3._kind_phys)
         snoweq  =max((25._kind_phys-snow_cpl(i))/25._kind_phys,0._kind_phys)
-        hwp_local(i,1)=0.177_kind_phys*wdgust**0.97_kind_phys*max(t2m(i)-dpt2m(i),15._kind_phys)**1.03_kind_phys *                     &
+        hwp_local(i,1)=0.177_kind_phys*wdgust**0.97_kind_phys*max(t2m(i)-dpt2m(i),15._kind_phys)**1.03_kind_phys * &
                       ((1._kind_phys-wetness(i))**0.4_kind_phys)*snoweq   ! Eric update   11/2023
       CASE DEFAULT
       END SELECT  

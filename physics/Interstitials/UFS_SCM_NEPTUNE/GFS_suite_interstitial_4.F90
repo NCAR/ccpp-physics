@@ -1,5 +1,6 @@
 !> \file GFS_suite_interstitial_4.F90
-!!  Contains code to calculate tendencies of tracers due to convective transport, updates tracers after convective transport, and updates cloud condensation nuclei.
+!!  Contains code to calculate tendencies of tracers due to convective transport, updates tracers
+!!  after convective transport, and updates cloud condensation nuclei.
 
   module GFS_suite_interstitial_4
 
@@ -9,10 +10,11 @@
 !! \htmlinclude GFS_suite_interstitial_4_run.html
 !!
     subroutine GFS_suite_interstitial_4_run (im, levs, ltaerosol, tracers_total, ntrac, ntcw, ntiw, ntclamt, &
-      ntrw, ntsw, ntrnc, ntsnc, ntgl, ntgnc, ntlnc, ntinc, ntccn, nn, imp_physics, imp_physics_gfdl, imp_physics_thompson,  &
-      imp_physics_nssl, imp_physics_tempo, nssl_invertccn, nssl_ccn_on,                                                  &
-      convert_dry_rho, dtf, save_qc, save_qi, con_pi, dtidx, dtend,                        &
-      index_of_process_conv_trans, index_of_process_dcnv, index_of_process_scnv, gq0, clw, prsl, save_tcp, con_rd, con_eps, nssl_cccn, nwfa, spechum, ldiag3d,&
+      ntrw, ntsw, ntrnc, ntsnc, ntgl, ntgnc, ntlnc, ntinc, ntccn, nn, imp_physics, imp_physics_gfdl, imp_physics_thompson, &
+      imp_physics_nssl, imp_physics_tempo, nssl_invertccn, nssl_ccn_on, &
+      convert_dry_rho, dtf, save_qc, save_qi, con_pi, dtidx, dtend, &
+      index_of_process_conv_trans, index_of_process_dcnv, index_of_process_scnv, gq0, clw, prsl, save_tcp, con_rd, con_eps, &
+      nssl_cccn, nwfa, spechum, ldiag3d, &
       qdiag3d, ntk, ntke, otsptflag, errmsg, errflg)
 
       use ccpp_kinds,               only: kind_phys
@@ -183,7 +185,8 @@
         if ( imp_physics == imp_physics_nssl ) then
             liqm =  con_pi/6.*1.e3*(18.e-6)**3  ! 4./3.*con_pi*1.e-12
             icem =  con_pi/6.*1.e3*(120.e-6)**3 ! 4./3.*con_pi*3.2768*1.e-14*890.
-            qccn = nssl_cccn/1.225 !1.225 is a reference air density and should match what is used in module_mp_nssl_2mom.F90 (rho00)
+            ! 1.225 is a reference air density and should match what is used in module_mp_nssl_2mom.F90 (rho00)
+            qccn = nssl_cccn/1.225
             do k=1,levs
               do i=1,im
                  ! check number of available ccn

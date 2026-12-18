@@ -165,7 +165,8 @@ module mp_thompson
          end if
 
          if (is_aerosol_aware .and. merra2_aerosol_aware) then
-            write(errmsg,'(*(a))') "Logic error: Only one Thompson aerosol option can be true, either is_aerosol_aware or merra2_aerosol_aware)"
+            write(errmsg,'(*(a))') "Logic error: Only one Thompson aerosol option can be true," // &
+                " either is_aerosol_aware or merra2_aerosol_aware)"
             errflg = 1
             return
          end if

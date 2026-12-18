@@ -200,7 +200,9 @@ contains
                 wet(i) = .false. ! no open ocean
               endif
               if(wet(i) .and. tsfco(i) < 0) then
-                1013 format('using tgrs1 instead of bad tsfco(i=',I0,')=',E20.12,' slmsk(i)=',E12.7,' cice(i)=',E12.7,' islmsk(i)=',I0,' islmsk_cice(i)=',I0,' oceanfrac(i)=',E12.7,' cplice=',L1,' icy(i)=',L1,' cplflx=',L1)
+                1013 format('using tgrs1 instead of bad tsfco(i=',I0,')=',E20.12,' slmsk(i)=',E12.7, &
+                            ' cice(i)=',E12.7,' islmsk(i)=',I0,' islmsk_cice(i)=',I0,' oceanfrac(i)=',E12.7, &
+                            ' cplice=',L1,' icy(i)=',L1,' cplflx=',L1)
                 write(0,1013) i,tsfco(i),slmsk(i),cice(i),islmsk(i),islmsk_cice(i),oceanfrac(i),cplice,icy(i),cplflx
                 tsfco(i) = tgrs1(i)
               endif

@@ -56,9 +56,10 @@ contains
   ! ###########################################################################################
   ! GFS_radiation_post_run
   ! ###########################################################################################
-  subroutine GFS_radiation_post_run(doLWrad, doSWrad, tend_opt_lwrad, tend_opt_swrad, lssav, total_albedo, topfsw, fhlwr, fhswr, delt, &
+  subroutine GFS_radiation_post_run(doLWrad, doSWrad, tend_opt_lwrad, tend_opt_swrad, lssav, &
+      total_albedo, topfsw, fhlwr, fhswr, delt, &
       coszen, coszdg, raddt, aerodp, cldsa, mtopa, mbota, cldtausw, cldtaulw, p_lev, kb,  &
-      kd, kt, sfcflw, sfcfsw, topflw, scmpsw, nCol, nLev, ntrac, lmk, nDay, nfxr, nspc1, fluxr,        &
+      kd, kt, sfcflw, sfcfsw, topflw, scmpsw, nCol, nLev, ntrac, lmk, nDay, nfxr, nspc1, fluxr, &
       do_RRTMGP, do_lw_clrsky_hr, fluxlwUP_clrsky, fluxlwDOWN_clrsky, htrlwc, fluxlwUP_allsky,  &
       fluxlwDOWN_allsky, htrlw, do_sw_clrsky_hr, htrswc, fluxswUP_clrsky, idxday,               &
       fluxswDOWN_clrsky, htrsw, fluxswUP_allsky, fluxswDOWN_allsky, iSFC, iTOA, tsflw, tsfa,    &

@@ -499,8 +499,12 @@ subroutine updateiauforcing(Land_IAU_Control, Land_IAU_Data, Land_IAU_State)
    do j = js,je
       do i = is,ie
          do k = 1,npz  ! do k = 1,n_soill    !         
-            Land_IAU_Data%stc_inc(i,j,k)  =(delt_t*Land_IAU_State%stc_inc(t1,i,j,k)  + (1.-delt_t)* Land_IAU_State%stc_inc(t2,i,j,k))*Land_IAU_Data%rdt*Land_IAU_Data%wt
-            Land_IAU_Data%slc_inc(i,j,k)  =(delt_t*Land_IAU_State%slc_inc(t1,i,j,k)  + (1.-delt_t)* Land_IAU_State%slc_inc(t2,i,j,k))*Land_IAU_Data%rdt*Land_IAU_Data%wt
+            Land_IAU_Data%stc_inc(i,j,k) = &
+                (delt_t*Land_IAU_State%stc_inc(t1,i,j,k) + (1.-delt_t)* Land_IAU_State%stc_inc(t2,i,j,k)) &
+                *Land_IAU_Data%rdt*Land_IAU_Data%wt
+            Land_IAU_Data%slc_inc(i,j,k) = &
+                (delt_t*Land_IAU_State%slc_inc(t1,i,j,k) + (1.-delt_t)* Land_IAU_State%slc_inc(t2,i,j,k)) &
+                *Land_IAU_Data%rdt*Land_IAU_Data%wt
          end do
        enddo
    enddo
@@ -600,8 +604,8 @@ subroutine read_iau_forcing_fv3(Land_IAU_Control, wk3_stc, wk3_slc, errmsg, errf
       if (status == nf90_noerr) then   
          do it = 1, n_t
             ! var stored as soilt1_inc(Time, yaxis_1, xaxis_1)
-            call get_var3d_values(ncid, varid, trim(stc_vars(i)), Land_IAU_Control%isc, Land_IAU_Control%nx, Land_IAU_Control%jsc, Land_IAU_Control%ny, &
-                 it, 1, wk3_stc(it,:, :, i), status, errflg, errmsg)
+            call get_var3d_values(ncid, varid, trim(stc_vars(i)), Land_IAU_Control%isc, Land_IAU_Control%nx, &
+                Land_IAU_Control%jsc, Land_IAU_Control%ny, it, 1, wk3_stc(it,:, :, i), status, errflg, errmsg)
             if (errflg .ne. 0) return 
          enddo
       else
@@ -616,8 +620,8 @@ subroutine read_iau_forcing_fv3(Land_IAU_Control, wk3_stc, wk3_slc, errmsg, errf
       status = nf90_inq_varid(ncid, trim(slc_vars(i)), varid)
       if (status == nf90_noerr) then   
          do it = 1, n_t
-            call get_var3d_values(ncid, varid, trim(slc_vars(i)), Land_IAU_Control%isc, Land_IAU_Control%nx, Land_IAU_Control%jsc, Land_IAU_Control%ny, &
-                 it, 1, wk3_slc(it, :, :, i), status, errflg, errmsg)
+            call get_var3d_values(ncid, varid, trim(slc_vars(i)), Land_IAU_Control%isc, Land_IAU_Control%nx, &
+                Land_IAU_Control%jsc, Land_IAU_Control%ny, it, 1, wk3_slc(it, :, :, i), status, errflg, errmsg)
             if (errflg .ne. 0) return   
          end do       
       else
