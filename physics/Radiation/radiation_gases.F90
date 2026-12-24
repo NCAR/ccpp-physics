@@ -123,7 +123,7 @@
 module module_radiation_gases
 use mpi_f08
 use mpiutil, only: ccpp_bcast
-use machine,           only : kind_phys, kind_io4
+use ccpp_kinds,           only : kind_phys, kind_io4
 use funcphys,          only : fpkapx
 use module_iounitdef,  only : NIO3CLM, NICO2CN
 !
@@ -934,7 +934,8 @@ else if ( ico2flg == 2 ) then
     xlon1 = xlon(i)
     ! if xlon in -pi->pi, convert to 0->2pi
     if ( xlon1 < 0.0 ) xlon1 = xlon1 + con_pi
-    xlat1 = hfpi - xlat(i)   ! if xlat in pi/2 -> -pi/2 range
+    ! if xlat in pi/2 -> -pi/2 range
+    xlat1 = max(0._kind_phys, hfpi - xlat(i)) 
 !note     xlat1 = xlat(i)              ! if xlat in 0 -> pi range
 
     ilon = min( IMXCO2, int( xlon1*tmp + 1 ))

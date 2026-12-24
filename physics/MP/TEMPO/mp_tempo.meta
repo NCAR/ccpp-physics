@@ -1,7 +1,7 @@
 [ccpp-table-properties]
   name = mp_tempo
   type = scheme
-  dependencies = ../../hooks/machine.F
+  dependencies =
   dependencies = ../module_get_aerosols_for_mp.F90
   dependencies = tempo_v3/src/module_mp_tempo_params.F90
   dependencies = tempo_v3/src/module_mp_tempo_cfgs.F90
@@ -815,6 +815,33 @@
   standard_name = tendency_of_graupel_volume
   long_name = graupel volume tendency
   units = m3 kg-1 s-1
+  dimensions = (horizontal_loop_extent,vertical_layer_dimension)
+  type = real
+  kind = kind_phys
+  intent = out
+  optional = True
+[re_cloud]
+  standard_name = effective_radius_of_stratiform_cloud_liquid_water_particle
+  long_name = eff. radius of cloud liquid water particle in micrometer
+  units = um
+  dimensions = (horizontal_loop_extent,vertical_layer_dimension)
+  type = real
+  kind = kind_phys
+  intent = out
+  optional = True
+[re_ice]
+  standard_name = effective_radius_of_stratiform_cloud_ice_particle
+  long_name = eff. radius of cloud ice water particle in micrometer
+  units = um
+  dimensions = (horizontal_loop_extent,vertical_layer_dimension)
+  type = real
+  kind = kind_phys
+  intent = out
+  optional = True
+[re_snow]
+  standard_name = effective_radius_of_stratiform_cloud_snow_particle
+  long_name = effective radius of cloud snow particle in micrometers
+  units = um
   dimensions = (horizontal_loop_extent,vertical_layer_dimension)
   type = real
   kind = kind_phys

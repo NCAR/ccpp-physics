@@ -2,7 +2,7 @@
   name = GFS_rrtmg_pre
   type = scheme
   dependencies_path = ../../
-  dependencies = tools/funcphys.f90,hooks/machine.F,hooks/physcons.F90
+  dependencies = tools/funcphys.f90,hooks/physcons.F90
   dependencies = MP/TEMPO/tempo_v3/src/module_mp_tempo_params.F90
   dependencies = MP/TEMPO/tempo_v3/src/module_mp_tempo_cfgs.F90
   dependencies = MP/TEMPO/tempo_v3/src/module_mp_tempo_ml.F90
@@ -1552,6 +1552,34 @@
   units = count
   dimensions = ()
   type = integer
+  intent = in
+[dycore_active]
+  standard_name = control_for_dynamical_core
+  long_name = choice of dynamical core
+  units = flag
+  dimensions = ()
+  type = integer
+  intent = in
+[dycore_fv3]
+  standard_name = identifier_for_fv3_dynamical_core
+  long_name = identifier for FV3 dynamical core
+  units = flag
+  dimensions = ()
+  type = integer
+  intent = in
+[dycore_mpas]
+  standard_name = identifier_for_mpas_dynamical_core
+  long_name = identifier for MPAS dynamical core
+  units = flag
+  dimensions = ()
+  type = integer
+  intent = in
+[first_time_step]
+  standard_name = flag_for_first_timestep
+  long_name = flag for first time step for time integration loop (cold/warmstart)
+  units = flag
+  dimensions = ()
+  type = logical
   intent = in
 [errmsg]
   standard_name = ccpp_error_message
