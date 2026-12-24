@@ -9,7 +9,7 @@
 module cu_ntiedtke
 
 !+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-     use machine , only : kind_phys
+     use ccpp_kinds, only : kind_phys
      ! DH* TODO - replace with arguments to subroutine calls,
      ! this also requires redefining derived constants in the
      ! parameter section below
@@ -135,14 +135,6 @@ contains
          ! initialize ccpp error handling variables
          errmsg = ''
          errflg = 0
-
-         ! DH* temporary
-         if (mpirank==mpiroot) then
-            write(0,*) ' -----------------------------------------------------------------------------------------------------------------------------'
-            write(0,*) ' --- WARNING --- the CCPP New Tiedtke convection scheme is currently under development, use at your own risk --- WARNING ---'
-            write(0,*) ' -----------------------------------------------------------------------------------------------------------------------------'
-         end if
-         ! *DH temporary
 
          ! Consistency checks
          if (imfshalcnv/=imfshalcnv_ntiedtke) then

@@ -60,7 +60,7 @@ module fv_sat_adj
                          hlf => con_hfus_dyn, &
                          cp_air => con_cp_dyn
     ! *DH
-    use machine,                  only: kind_grid, kind_dyn
+    use ccpp_kinds,                  only: kind_grid, kind_dyn
     use module_gfdlmp_param, only: ql_gen, qi_gen, qi0_max, ql_mlt, ql0_max, qi_lim, qs_mlt
     use module_gfdlmp_param, only: icloud_f, sat_adj0, t_sub, cld_min
     use module_gfdlmp_param, only: tau_r2g, tau_smlt, tau_i2s, tau_v2l, tau_l2v, tau_imlt, tau_l2r
@@ -231,7 +231,8 @@ end subroutine fv_sat_adj_final
 !! \section arg_table_fv_sat_adj_run Argument Table
 !! \htmlinclude fv_sat_adj_run.html
 !!
-subroutine fv_sat_adj_run(mdt, zvir, is, ie, isd, ied, isc1, iec1, isc2, iec2, kmp, km, kmdelz, js, je, jsd, jed, jsc1, jec1, jsc2, jec2, &
+subroutine fv_sat_adj_run(mdt, zvir, is, ie, isd, ied, isc1, iec1, isc2, iec2, &
+                 kmp, km, kmdelz, js, je, jsd, jed, jsc1, jec1, jsc2, jec2, &
                  ng, hydrostatic, fast_mp_consv, te0_2d, te0, ngas, qvi, qv, ql, qi, qr,  &
                  qs, qg, hs, peln, delz, delp, pt, pkz, q_con, akap, cappa, area, dtdt,   &
                  out_dt, last_step, do_qa, qa,                                            &
@@ -365,7 +366,8 @@ subroutine fv_sat_adj_run(mdt, zvir, is, ie, isd, ied, isc1, iec1, isc2, iec2, k
                pkz(i,j,k) = exp(cappa(i,j,k)*log(rrg*delp(i,j,k)/delz(i,j,k)*pt(i,j,k)))
 #else
 #ifdef MULTI_GASES
-               pkz(i,j,k) = exp(akap*(virqd(q(i,j,k,1:num_gas))/vicpqd(q(i,j,k,1:num_gas))*log(rrg*delp(i,j,k)/delz(i,j,k)*pt(i,j,k)))
+               pkz(i,j,k) = exp(akap*(virqd(q(i,j,k,1:num_gas))/vicpqd(q(i,j,k,1:num_gas)) * &
+                                log(rrg*delp(i,j,k)/delz(i,j,k)*pt(i,j,k)))
 #else
                pkz(i,j,k) = exp(akap*log(rrg*delp(i,j,k)/delz(i,j,k)*pt(i,j,k)))
 #endif

@@ -30,7 +30,7 @@
         fh_dfi_radar,index_of_process_dfi_radar, ix_dfi_radar, dfi_radar_tten, radar_tten_limits, fhour, prevsq,      &
         iopt_lake, iopt_lake_clm, lkm, use_lake_model, t2m, dpt2m, u10m, v10m, lsmask, errmsg, errflg)
 !
-      use machine, only: kind_phys
+      use ccpp_kinds, only: kind_phys
       use calpreciptype_mod, only: calpreciptype
       implicit none
 
@@ -355,7 +355,8 @@
         ice     = ice0
         snow    = snow0
       ! Do it right from the beginning for Thompson
-      else if (imp_physics == imp_physics_thompson .or. imp_physics == imp_physics_tempo .or. imp_physics == imp_physics_nssl ) then
+      else if (imp_physics == imp_physics_thompson .or. imp_physics == imp_physics_tempo &
+               .or. imp_physics == imp_physics_nssl ) then
         tprcp   = max (zero, rainc + frain * rain1) ! time-step convective and explicit precip
         graupel = frain*graupel0              ! time-step graupel
         ice     = frain*ice0                  ! time-step ice
@@ -371,11 +372,13 @@
         iceprv(:)     = ice(:)
         snowprv(:)    = snow(:)
         graupelprv(:) = graupel(:)
-        !for NoahMP, calculate precipitation rates from liquid water equivalent thickness for use in next time step
-        !Note (GJF): Precipitation LWE thicknesses are multiplied by the frain factor, and are thus on the dynamics time step, but the conversion as written
-        !            (with dtp in the denominator) assumes the rate is calculated on the physics time step. This only works as expected when dtf=dtp (i.e. when frain=1).
+        ! For NoahMP, calculate precipitation rates from liquid water equivalent thickness for use in next time step
+        ! Note (GJF): Precipitation LWE thicknesses are multiplied by the frain factor, and are thus on the dynamics
+        !             time step, but the conversion as written (with dtp in the denominator) assumes the rate is
+        !             calculated on the physics time step. This only works as expected when dtf=dtp (i.e. when frain=1).
         if (lsm == lsm_noahmp) then
-          tem = one / (dtp*con_p001) !GJF: This conversion was taken from GFS_physics_driver.F90, but should denominator also have the frain factor?
+          ! This conversion was taken from GFS_physics_driver.F90, but should denominator also have the frain factor?
+          tem = one / (dtp*con_p001)
           draincprv(:)   = tem * raincprv(:)
           drainncprv(:)  = tem * rainncprv(:)
           dsnowprv(:)    = tem * snowprv(:)
@@ -652,7 +655,7 @@
 
 ! this routine is for FRAM alogrithm 
       elemental function calculate_tw_vectorized(t, td, p_hpa) result(tw)
-      use machine, only: kind_phys 
+      use ccpp_kinds, only: kind_phys 
       real(kind=kind_phys), intent(in) :: t, td, p_hpa  ! t and td in deg C, p_hpa in hPa
       real(kind=kind_phys) :: tw, e_actual, es_tw, f, f_prime, delta
       real(kind=kind_phys), parameter :: gamma_const = 0.00066_kind_phys

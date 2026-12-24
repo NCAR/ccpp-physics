@@ -7,7 +7,7 @@
 module mp_tempo
 
       use mpi_f08
-      use machine, only : kind_phys
+      use ccpp_kinds, only : kind_phys
 
       !physical constants that are set from the host
       use module_mp_tempo_params, only : pi, lvap0, lfus, lsub, rv, rdry, cp, t0, r_uni, rho_w
@@ -117,7 +117,8 @@ module mp_tempo
          end if
 
          if (is_aerosol_aware .and. merra2_aerosol_aware) then
-            write(errmsg,'(*(a))') "Logic error: Only one aerosol option can be true, either is_aerosol_aware or merra2_aerosol_aware)"
+            write(errmsg,'(*(a))') "Logic error: Only one aerosol option can be true, " // &
+                                    "either is_aerosol_aware or merra2_aerosol_aware)"
             errflg = 1
             return
          end if
@@ -233,7 +234,8 @@ module mp_tempo
                !.. emission inventory would be better.
                !.. This has been scaled down by an order of magnitude to match TEMPO in MPAS and WRF
                !+---+-----------------------------------------------------------------+
-               if (mpirank==mpiroot) write(*,*) ' There are no initial CCN aerosol surface emission rates. Rates will be created from surface values.'
+               if (mpirank==mpiroot) write(*,*) ' There are no initial CCN aerosol surface emission rates. ' // &
+                                                'Rates will be created from surface values.'
                do i = 1, ncol
                   z1 = hgt(i,2)-hgt(i,1)
                   nwfa2d(i) = nwfa(i,1) * 0.000196 * (5./z1)
@@ -264,7 +266,8 @@ module mp_tempo
            else
              if (mpirank==mpiroot) write(*,*) ' Initial IN aerosols are present.'
              if (MAXVAL(nifa2d) .lt. eps) then
-               if (mpirank==mpiroot) write(*,*) ' There are no initial IN aerosol surface emission rates. Rates will be set to zero.'
+               if (mpirank==mpiroot) write(*,*) ' There are no initial IN aerosol surface emission rates. ' // &
+                                                'Rates will be set to zero.'
                ! calculate IN surface flux here, right now just set to zero
                nifa2d = 0.
              else

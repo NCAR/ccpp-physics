@@ -124,7 +124,7 @@ contains
       cplchm, pfi_lsan, pfl_lsan, ten_t, ten_u, ten_v, ten_qv, ten_ql, ten_qr,     &
       ten_qi, ten_qs, ten_qg, ten_cldfrc, ten_q, errmsg, errflg)
 
-      use machine, only: kind_phys
+      use ccpp_kinds, only: kind_phys
 
       implicit none
 
@@ -155,7 +155,8 @@ contains
       real(kind_phys),      intent(out  ), dimension(:) :: prcp0
       real(kind_phys),      intent(out  ), dimension(:) :: sr
       
-      real(kind_phys),      intent(out  ), dimension(:,:)    :: ten_t, ten_u, ten_v, ten_qv, ten_ql, ten_qr, ten_qi, ten_qs, ten_qg, ten_cldfrc
+      real(kind_phys),      intent(out  ), dimension(:,:)    :: ten_t, ten_u, ten_v, ten_qv, ten_ql, &
+                                                               ten_qr, ten_qi, ten_qs, ten_qg, ten_cldfrc
       real(kind_phys),      intent(out  ), dimension(:,:,:)  :: ten_q 
 
       real(kind_phys),      intent(in) :: dtp ! physics time step
